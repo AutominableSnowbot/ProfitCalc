@@ -1,0 +1,10 @@
+{
+  "name": "profitcalc",
+  "version": "1.0.0",
+  "description": "A simple static profit-over-time calculator.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "private": true
+}
