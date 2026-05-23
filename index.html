@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <title>ProfitCalc</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Profit over time</p>
+        <h1>ProfitCalc</h1>
+        <p class="lede">Enter a starting amount, a profit percentage, and the number of periods to see how your money grows.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <form id="calculator-form" class="controls">
+        <label>
+          <span>Starting amount</span>
+          <input id="amount" type="number" min="0" step="0.01" inputmode="decimal" required>
+        </label>
+
+        <label>
+          <span>Profit per period (%)</span>
+          <input id="rate" type="number" min="-99.99" step="0.01" inputmode="decimal" required>
+        </label>
+
+        <label>
+          <span>Periods</span>
+          <input id="periods" type="number" min="1" max="1000" step="1" inputmode="numeric" required>
+        </label>
+
+        <label>
+          <span>Currency</span>
+          <select id="currency">
+            <option value="USD">USD $</option>
+            <option value="EUR">EUR €</option>
+            <option value="GBP">GBP £</option>
+            <option value="NOK">NOK kr</option>
+          </select>
+        </label>
+
+        <label class="wide">
+          <span>Growth mode</span>
+          <select id="mode">
+            <option value="compound">Compound: profit is reinvested each period</option>
+            <option value="simple">Simple: same profit amount each period</option>
+          </select>
+        </label>
+      </form>
+
+      <div class="examples" aria-label="Examples">
+        <button type="button" data-example="1000,10,12,compound">$1,000 · 10% · 12 periods</button>
+        <button type="button" data-example="25000,2.5,24,compound">$25,000 · 2.5% · 24 periods</button>
+        <button type="button" data-example="500,10,10,simple">$500 · 10% simple</button>
+      </div>
+
+      <p id="error" class="error" hidden></p>
+    </section>
+
+    <section id="summary" class="summary" aria-live="polite"></section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <h2>Growth chart</h2>
+        <p>Each bar is the amount at that period.</p>
+      </div>
+      <div id="chart" class="chart" aria-label="Profit growth chart"></div>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="section-heading">
+        <h2>Period breakdown</h2>
+        <p>Period 0 is your starting amount.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Period</th>
+              <th>Amount</th>
+              <th>Period profit</th>
+              <th>Total profit</th>
+            </tr>
+          </thead>
+          <tbody id="results-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
